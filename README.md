@@ -11,7 +11,7 @@ This project implements a hierarchical classification approach for gymnastics mo
 - **Dual-granularity classification**: 6-class movement recognition and 18-class phase-specific classification
 - **Multiple pose estimators**: ViTPose and RTMPose annotations
 - **Four classification architectures**: DenseNet121, ResNeXt50, FT-Transformer, and XGBoost
-- **Multi-view support**: Compatible with single-view and multi-camera setups
+- **Multi-view support**: ViTPose and RTMPose workflows for Camera 6 (`3.Aci`) with 6-class and 18-class outputs
 
 ## Dataset
 
@@ -117,6 +117,25 @@ mim install "mmpose>=1.0.0"
 Refer to the [RTMPose documentation](https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose) for detailed setup and usage.
 
 ## Usage
+
+### Camera 6 Pose Extraction
+
+In the multi-angle dataset, Camera 6 is stored as `3.Aci`. The pipeline scripts
+validate the input layout, select the configured frames, extract pose keypoints,
+and produce both movement-level (6-class) and phase-level (18-class) CSV files.
+
+```powershell
+# ViTPose pipeline
+.\scripts\run_tcf_camera6_vitpose_pipeline.ps1
+
+# RTMPose pipeline; uses the same sampled frame indices
+.\scripts\run_tcf_camera6_rtmpose_pipeline.ps1
+```
+
+Use `-ValidateOnly` to inspect inputs without loading a pose model, or
+`-SkipTraining` to stop after dataset preparation. Generated frames, pose
+annotations, CSV files, rendered videos, checkpoints, and training outputs are
+excluded by `.gitignore`.
 
 ### Training Models
 
@@ -246,6 +265,10 @@ python preprocessing/evaluate_model.py --model path/to/model.pth --data path/to/
 ```
 
 ## Results
+
+Camera 6 benchmark summaries are available for
+[ViTPose](docs/benchmarks/Table_9_ViTPose_camera6_results.md) and
+[RTMPose](docs/benchmarks/Table_9_RTMPose_camera6_results.md).
 
 Performance metrics for the GymPose dataset (ViTPose annotations):
 

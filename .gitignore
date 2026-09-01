@@ -87,3 +87,9 @@ ckpts/
 # System files
 Thumbs.db
 .directory
+
+# GymPose Camera 6 local/staged/generated artifacts
+TCF_DATASET_MULTIPLE_ANGLE/
+TCF_3ACI_STAGE/
+output_TCF_3ACI_yolo11x_640px_04threshold/
+output/tcf_3aci_rtmpose_halpe26/
